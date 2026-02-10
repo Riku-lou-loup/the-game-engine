@@ -1,0 +1,11 @@
+function(ge_enable_sanitizers target_name)
+  if(MSVC)
+    message(WARNING "Sanitizers are not configured for MSVC in this baseline.")
+    return()
+  endif()
+
+  if(CMAKE_BUILD_TYPE STREQUAL "Debug")
+    target_compile_options(${target_name} PRIVATE -fsanitize=address,undefined -fno-omit-frame-pointer)
+    target_link_options(${target_name} PRIVATE -fsanitize=address,undefined)
+  endif()
+endfunction()
